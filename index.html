@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#111111" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icon-180.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="支持脚選定" />
+  <title>支持脚選定</title>
+  <style>
+    :root{
+      --bg:#f5f5f7; --card:#ffffff; --text:#111111; --sub:#666;
+      --line:#e5e5ea; --accent:#111111; --danger:#b42318;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Yu Gothic",sans-serif;
+      background:var(--bg); color:var(--text);
+    }
+    .wrap{max-width:560px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom))}
+    h1{font-size:28px;margin:0 0 6px}
+    .lead{color:var(--sub);font-size:14px;margin-bottom:18px}
+    .card{background:var(--card);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+    label{display:block;font-size:13px;color:var(--sub);margin-bottom:7px}
+    .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .seg button,.btn{
+      border:1px solid var(--line);background:#fff;border-radius:12px;padding:13px 10px;font-size:16px;font-weight:700;
+    }
+    .seg button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+    input,select{
+      width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;
+      padding:13px;font-size:18px;outline:none;
+    }
+    .row{display:grid;grid-template-columns:1fr 110px;gap:10px}
+    .btn{width:100%;background:var(--accent);color:white;border-color:var(--accent);margin-top:4px}
+    .result-main{font-size:30px;font-weight:800;margin:4px 0}
+    .muted{color:var(--sub);font-size:13px;line-height:1.55}
+    .pill{display:inline-block;padding:6px 9px;border-radius:999px;background:#f1f1f3;font-size:12px;margin:4px 4px 0 0}
+    .warn{color:var(--danger);font-weight:700}
+    table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+    th,td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:left}
+    th{color:var(--sub);font-size:12px}
+    details summary{cursor:pointer;font-weight:700}
+    .foot{font-size:12px;color:var(--sub);line-height:1.5}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>支持脚選定</h1>
+    <div class="lead">バリアレスフロアー 支持脚選定フロー</div>
+
+    <div class="card">
+      <label>支持脚タイプ</label>
+      <div class="seg" id="typeSeg">
+        <button type="button" data-type="K">Kタイプ</button>
+        <button type="button" data-type="M">Mタイプ</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <label>入力する高さの基準</label>
+      <select id="heightBasis">
+        <option value="finish">仕上げ高さから逆算</option>
+        <option value="support">支持脚選定高さを直接入力</option>
+        <option value="joistTop">根太天端レベル</option>
+      </select>
+
+      <div style="height:12px"></div>
+
+      <label id="heightLabel">仕上げ高さ</label>
+      <div class="row">
+        <input id="heightInput" type="number" inputmode="decimal" min="0" step="0.5" placeholder="例：150" />
+        <select id="unit">
+          <option value="mm">mm</option>
+        </select>
+      </div>
+
+      <div id="finishFields" style="margin-top:14px">
+        <label>仕上げ材の厚み</label>
+        <div class="row">
+          <input id="finishThickness" type="number" inputmode="decimal" min="0" step="0.5" placeholder="例：15" />
+          <select><option>mm</option></select>
+        </div>
+
+        <div style="height:12px"></div>
+
+        <label>捨て板 1枚目の厚み</label>
+        <div class="row">
+          <input id="subfloor1Thickness" type="number" inputmode="decimal" min="0" step="0.5" placeholder="例：12" />
+          <select><option>mm</option></select>
+        </div>
+
+        <div style="height:12px"></div>
+
+        <label>捨て板 2枚目</label>
+        <select id="subfloor2Enabled">
+          <option value="no" selected>なし（1重張り）</option>
+          <option value="yes">あり（2重張り）</option>
+        </select>
+
+        <div id="subfloor2Wrap" style="display:none;margin-top:12px">
+          <label>捨て板 2枚目の厚み</label>
+          <div class="row">
+            <input id="subfloor2Thickness" type="number" inputmode="decimal" min="0" step="0.5" placeholder="例：9" />
+            <select><option>mm</option></select>
+          </div>
+        </div>
+
+        <div id="layerSummary" class="muted" style="margin-top:9px">
+          支持脚選定高さ ＝ 仕上げ高さ − 仕上げ材厚 − 捨て板1枚目 − 捨て板2枚目
+        </div>
+      </div>
+
+      <div id="correctionNote" class="muted" style="margin-top:9px;display:none">
+        根太天端レベルを選んだ場合、パーティクルボード t20 を加算して選定高さに換算します。
+      </div>
+
+      <button class="btn" id="calcBtn">品番候補を確認</button>
+    </div>
+
+    <div class="card" id="resultCard" style="display:none">
+      <label>選定高さ</label>
+      <div class="result-main"><span id="calcHeight">-</span> mm</div>
+      <div>
+        <span class="pill" id="typePill">Kタイプ</span>
+        <span class="pill" id="basisPill">支持脚選定高さ</span>
+      </div>
+
+      <div id="productArea" style="margin-top:14px"></div>
+    </div>
+
+    <div class="card">
+      <details>
+        <summary>品番マスタについて</summary>
+        <p class="muted">
+          K/Mタイプの品番・調整高さを、桐井製作所の2026年6月公開「乾式二重床製品カタログ」を基に登録しています。
+          調整高さはパーティクルボード t20 の天端までを基準としています。
+        </p>
+      </details>
+    </div>
+
+    <div class="foot">
+      品番マスタ確認日：2026-08-25。調整高さはパーティクルボード t20 天端基準。最終選定時は桐井製作所の最新公式資料（ホームページ、総合カタログ、施工要領）とも照合してください。
+    </div>
+  </div>
+
+  <script>
+    let selectedType = null;
+    const typeButtons = [...document.querySelectorAll("#typeSeg button")];
+    const basis = document.getElementById("heightBasis");
+    const heightInput = document.getElementById("heightInput");
+    const heightLabel = document.getElementById("heightLabel");
+    const finishFields = document.getElementById("finishFields");
+    const correctionNote = document.getElementById("correctionNote");
+    const finishThickness = document.getElementById("finishThickness");
+    const subfloor1Thickness = document.getElementById("subfloor1Thickness");
+    const subfloor2Enabled = document.getElementById("subfloor2Enabled");
+    const subfloor2Wrap = document.getElementById("subfloor2Wrap");
+    const subfloor2Thickness = document.getElementById("subfloor2Thickness");
+    const calcBtn = document.getElementById("calcBtn");
+    const resultCard = document.getElementById("resultCard");
+    const calcHeightEl = document.getElementById("calcHeight");
+    const typePill = document.getElementById("typePill");
+    const basisPill = document.getElementById("basisPill");
+    const productArea = document.getElementById("productArea");
+
+    typeButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        selectedType = btn.dataset.type;
+        typeButtons.forEach(b => b.classList.toggle("active", b === btn));
+      });
+    });
+
+
+    function updateBasisUI(){
+      const mode = basis.value;
+      if(mode === "finish"){
+        heightLabel.textContent = "仕上げ高さ";
+        heightInput.placeholder = "例：150";
+        finishFields.style.display = "block";
+        correctionNote.style.display = "none";
+      }else if(mode === "joistTop"){
+        heightLabel.textContent = "根太天端レベル";
+        heightInput.placeholder = "例：120";
+        finishFields.style.display = "none";
+        correctionNote.style.display = "block";
+      }else{
+        heightLabel.textContent = "支持脚選定高さ";
+        heightInput.placeholder = "例：140";
+        finishFields.style.display = "none";
+        correctionNote.style.display = "none";
+      }
+    }
+
+    basis.addEventListener("change", updateBasisUI);
+    updateBasisUI();
+
+    function updateSubfloor2UI(){
+      subfloor2Wrap.style.display = subfloor2Enabled.value === "yes" ? "block" : "none";
+    }
+    subfloor2Enabled.addEventListener("change", updateSubfloor2UI);
+    updateSubfloor2UI();
+
+    async function loadProducts(){
+      try{
+        const res = await fetch("./products.json", {cache:"no-store"});
+        if(!res.ok) throw new Error();
+        return await res.json();
+      }catch{
+        return {K:[], M:[], meta:{}};
+      }
+    }
+
+    calcBtn.addEventListener("click", async () => {
+      if(!selectedType){
+        alert("KタイプかMタイプを選択してください。");
+        return;
+      }
+      const raw = Number(heightInput.value);
+      if(!raw || raw <= 0){
+        alert("高さを入力してください。");
+        return;
+      }
+
+      let corrected = raw;
+      let basisText = "直接入力";
+      let breakdownHtml = "";
+
+      if(basis.value === "finish"){
+        const finishT = Number(finishThickness.value);
+        const sub1 = Number(subfloor1Thickness.value);
+        const hasSub2 = subfloor2Enabled.value === "yes";
+        const sub2 = hasSub2 ? Number(subfloor2Thickness.value) : 0;
+
+        if(finishThickness.value === "" || Number.isNaN(finishT) || finishT < 0){
+          alert("仕上げ材の厚みを入力してください。");
+          return;
+        }
+        if(!sub1 || sub1 <= 0){
+          alert("捨て板1枚目の厚みを入力してください。");
+          return;
+        }
+        if(hasSub2 && (!sub2 || sub2 <= 0)){
+          alert("捨て板2枚目の厚みを入力してください。");
+          return;
+        }
+
+        const subTotal = sub1 + sub2;
+        corrected = raw - finishT - subTotal;
+
+        if(corrected <= 0){
+          alert("計算結果が0mm以下です。入力値を確認してください。");
+          return;
+        }
+
+        basisText = hasSub2 ? "仕上げ高さから逆算・2重張り" : "仕上げ高さから逆算・1重張り";
+        breakdownHtml = `
+          <div class="muted" style="margin-top:10px">
+            ${raw} − ${finishT} − ${sub1}${hasSub2 ? ` − ${sub2}` : ""} ＝ <b>${corrected}</b> mm<br>
+            仕上げ材：${finishT} mm ／ 捨て板1枚目：${sub1} mm${hasSub2 ? ` ／ 捨て板2枚目：${sub2} mm` : ""}
+          </div>`;
+      }else if(basis.value === "joistTop"){
+        corrected = raw + 20;
+        basisText = "根太天端 + 20mm";
+        breakdownHtml = `
+          <div class="muted" style="margin-top:10px">
+            ${raw} + 20 ＝ <b>${corrected}</b> mm
+          </div>`;
+      }
+
+      calcHeightEl.textContent = corrected.toFixed(corrected % 1 ? 1 : 0);
+      typePill.textContent = `${selectedType}タイプ`;
+      basisPill.textContent = basisText;
+
+      const products = await loadProducts();
+      const candidates = (products[selectedType] || []).filter(p =>
+        corrected >= Number(p.min_mm) && corrected <= Number(p.max_mm)
+      );
+
+      if(candidates.length){
+        productArea.innerHTML = breakdownHtml + `
+          <label>品番候補</label>
+          <table>
+            <thead><tr><th>品番</th><th>適用高さ</th><th>備考</th></tr></thead>
+            <tbody>
+              ${candidates.map(p => `
+                <tr>
+                  <td><b>${p.part_no}</b></td>
+                  <td>${p.min_mm}〜${p.max_mm} mm</td>
+                  <td>${p.note || ""}</td>
+                </tr>`).join("")}
+            </tbody>
+          </table>`;
+      } else {
+        productArea.innerHTML = breakdownHtml + `
+          <div class="warn" style="margin-top:12px">該当品番はまだ登録されていません。</div>
+          <div class="muted" style="margin-top:6px">
+            products.json に公式の品番・適用高さを登録すると自動選定できます。
+          </div>`;
+      }
+
+      resultCard.style.display = "block";
+      resultCard.scrollIntoView({behavior:"smooth", block:"start"});
+    });
+
+    if("serviceWorker" in navigator){
+      window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js"));
+    }
+  </script>
+</body>
+</html>
