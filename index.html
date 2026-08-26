@@ -1,314 +1,122 @@
 <!doctype html>
 <html lang="ja">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#111111" />
-  <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="apple-touch-icon" href="icon-180.png" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="支持脚選定" />
-  <title>支持脚選定</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f59e0b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="支持脚選定">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <title>支持脚・KM根太選定</title>
   <style>
-    :root{
-      --bg:#f5f5f7; --card:#ffffff; --text:#111111; --sub:#666;
-      --line:#e5e5ea; --accent:#111111; --danger:#b42318;
-    }
-    *{box-sizing:border-box}
-    body{
-      margin:0; font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Yu Gothic",sans-serif;
-      background:var(--bg); color:var(--text);
-    }
-    .wrap{max-width:560px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom))}
-    h1{font-size:28px;margin:0 0 6px}
-    .lead{color:var(--sub);font-size:14px;margin-bottom:18px}
-    .card{background:var(--card);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
-    label{display:block;font-size:13px;color:var(--sub);margin-bottom:7px}
-    .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-    .seg button,.btn{
-      border:1px solid var(--line);background:#fff;border-radius:12px;padding:13px 10px;font-size:16px;font-weight:700;
-    }
-    .seg button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
-    input,select{
-      width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;
-      padding:13px;font-size:18px;outline:none;
-    }
-    .row{display:grid;grid-template-columns:1fr 110px;gap:10px}
-    .btn{width:100%;background:var(--accent);color:white;border-color:var(--accent);margin-top:4px}
-    .result-main{font-size:30px;font-weight:800;margin:4px 0}
-    .muted{color:var(--sub);font-size:13px;line-height:1.55}
-    .pill{display:inline-block;padding:6px 9px;border-radius:999px;background:#f1f1f3;font-size:12px;margin:4px 4px 0 0}
-    .warn{color:var(--danger);font-weight:700}
-    table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
-    th,td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:left}
-    th{color:var(--sub);font-size:12px}
-    details summary{cursor:pointer;font-weight:700}
-    .foot{font-size:12px;color:var(--sub);line-height:1.5}
+    :root{--bg:#f4f5f7;--card:#fff;--ink:#172033;--sub:#667085;--line:#d8dee8;--accent:#e98b08;--danger:#b42318}
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif}
+    .wrap{max-width:680px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 14px calc(30px + env(safe-area-inset-bottom))}
+    h1{font-size:27px;margin:0 0 5px}.lead,.muted{color:var(--sub);font-size:13px;line-height:1.55}.card{background:var(--card);border-radius:18px;padding:16px;margin:13px 0;box-shadow:0 1px 4px #10182812}
+    label{display:block;font-size:13px;color:var(--sub);margin:0 0 6px}.gap{height:12px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row{display:grid;grid-template-columns:1fr 62px;gap:8px}
+    input,select,button{font:inherit}input,select{width:100%;border:1px solid var(--line);border-radius:11px;padding:12px;background:#fff;font-size:17px;color:var(--ink)}
+    .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.seg button,.primary,.secondary{border:1px solid var(--line);border-radius:12px;padding:13px;font-weight:700;background:#fff;color:var(--ink)}.seg button.active,.primary{background:var(--accent);border-color:var(--accent);color:#fff}.primary,.secondary{width:100%;margin-top:8px}.secondary{background:#fff;border-color:var(--accent);color:#9a5a00}.unit{display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:11px;background:#f8fafc;color:var(--sub);font-size:14px}
+    .result-title{font-size:22px;font-weight:800;margin:2px 0 10px}.pill{display:inline-block;background:#fff5df;border-radius:999px;padding:6px 9px;font-size:12px;margin:2px 4px 5px 0}
+    table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}th,td{text-align:left;border-bottom:1px solid var(--line);padding:10px 5px;vertical-align:top}th{font-size:12px;color:var(--sub)}.warn{color:var(--danger);font-weight:700}.hidden{display:none}.foot{font-size:11px;color:var(--sub);line-height:1.55;margin-top:14px}
+    @media(max-width:420px){.grid2{grid-template-columns:1fr}.card{padding:14px}th,td{font-size:12px}}
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <h1>支持脚選定</h1>
-    <div class="lead">バリアレスフロアー 支持脚選定フロー</div>
+<main class="wrap">
+  <h1>支持脚・KM根太選定</h1>
+  <div class="lead">バリアレスフロアー｜レベル範囲対応</div>
 
-    <div class="card">
-      <label>支持脚タイプ</label>
-      <div class="seg" id="typeSeg">
-        <button type="button" data-type="K">Kタイプ</button>
-        <button type="button" data-type="M">Mタイプ</button>
+  <section class="card">
+    <label for="siteName">現場名</label>
+    <input id="siteName" maxlength="60" placeholder="例：〇〇マンション 3階">
+    <div class="gap"></div>
+    <label>支持脚タイプ</label>
+    <div class="seg" id="typeSeg"><button class="active" data-type="K">Kタイプ</button><button data-type="M">Mタイプ</button></div>
+  </section>
+
+  <section class="card">
+    <label for="basis">入力するレベルの基準</label>
+    <select id="basis"><option value="finish">仕上げ高さから逆算</option><option value="support">支持脚選定高さ</option><option value="joist-top">根太天端高さ</option></select>
+    <div class="gap"></div>
+    <div class="grid2">
+      <div><label id="minLabel" for="heightMin">レベル最小値</label><div class="row"><input id="heightMin" type="number" inputmode="decimal" step="0.5" min="0" placeholder="例：100"><span class="unit">mm</span></div></div>
+      <div><label id="maxLabel" for="heightMax">レベル最大値</label><div class="row"><input id="heightMax" type="number" inputmode="decimal" step="0.5" min="0" placeholder="例：150"><span class="unit">mm</span></div></div>
+    </div>
+    <p class="muted">一点指定は最小値と最大値を同じ値にしてください。</p>
+
+    <div id="finishFields">
+      <div class="grid2">
+        <div><label for="finishThickness">仕上げ材厚</label><input id="finishThickness" type="number" inputmode="decimal" min="0" step="0.5" value="0"></div>
+        <div><label for="under1">捨て板1厚</label><input id="under1" type="number" inputmode="decimal" min="0" step="0.5" value="0"></div>
+        <div><label for="under2">捨て板2厚（なしは0）</label><input id="under2" type="number" inputmode="decimal" min="0" step="0.5" value="0"></div>
       </div>
     </div>
+    <div class="gap"></div>
+    <label for="particleBoard">パーティクルボード厚</label>
+    <select id="particleBoard"><option value="20">t20（標準）</option><option value="25">t25</option></select>
+    <button class="primary" id="calcBtn">範囲を計算</button>
+  </section>
 
-    <div class="card">
-      <label>入力する高さの基準</label>
-      <select id="heightBasis">
-        <option value="finish">仕上げ高さから逆算</option>
-        <option value="support">支持脚選定高さを直接入力</option>
-        <option value="joistTop">根太天端レベル</option>
-      </select>
-
-      <div style="height:12px"></div>
-
-      <label id="heightLabel">仕上げ高さ</label>
-      <div class="row">
-        <input id="heightInput" type="number" inputmode="decimal" min="0" step="0.5" placeholder="例：150" />
-        <select id="unit">
-          <option value="mm">mm</option>
-        </select>
-      </div>
-
-      <div id="finishFields" style="margin-top:14px">
-        <label>仕上げ材の厚み</label>
-        <div class="row">
-          <input id="finishThickness" type="number" inputmode="decimal" min="0" step="0.5" placeholder="例：15" />
-          <select><option>mm</option></select>
-        </div>
-
-        <div style="height:12px"></div>
-
-        <label>捨て板 1枚目の厚み</label>
-        <div class="row">
-          <input id="subfloor1Thickness" type="number" inputmode="decimal" min="0" step="0.5" placeholder="例：12" />
-          <select><option>mm</option></select>
-        </div>
-
-        <div style="height:12px"></div>
-
-        <label>捨て板 2枚目</label>
-        <select id="subfloor2Enabled">
-          <option value="no" selected>なし（1重張り）</option>
-          <option value="yes">あり（2重張り）</option>
-        </select>
-
-        <div id="subfloor2Wrap" style="display:none;margin-top:12px">
-          <label>捨て板 2枚目の厚み</label>
-          <div class="row">
-            <input id="subfloor2Thickness" type="number" inputmode="decimal" min="0" step="0.5" placeholder="例：9" />
-            <select><option>mm</option></select>
-          </div>
-        </div>
-
-        <div id="layerSummary" class="muted" style="margin-top:9px">
-          支持脚選定高さ ＝ 仕上げ高さ − 仕上げ材厚 − 捨て板1枚目 − 捨て板2枚目
-        </div>
-      </div>
-
-      <div id="correctionNote" class="muted" style="margin-top:9px;display:none">
-        根太天端レベルを選んだ場合、パーティクルボード t20 を加算して選定高さに換算します。
-      </div>
-
-      <button class="btn" id="calcBtn">品番候補を確認</button>
-    </div>
-
-    <div class="card" id="resultCard" style="display:none">
-      <label>選定高さ</label>
-      <div class="result-main"><span id="calcHeight">-</span> mm</div>
-      <div>
-        <span class="pill" id="typePill">Kタイプ</span>
-        <span class="pill" id="basisPill">支持脚選定高さ</span>
-      </div>
-
-      <div id="productArea" style="margin-top:14px"></div>
-    </div>
-
-    <div class="card">
-      <details>
-        <summary>品番マスタについて</summary>
-        <p class="muted">
-          K/Mタイプの品番・調整高さを、桐井製作所の2026年6月公開「乾式二重床製品カタログ」を基に登録しています。
-          調整高さはパーティクルボード t20 の天端までを基準としています。
-        </p>
-      </details>
-    </div>
-
-    <div class="foot">
-      品番マスタ確認日：2026-08-25。調整高さはパーティクルボード t20 天端基準。最終選定時は桐井製作所の最新公式資料（ホームページ、総合カタログ、施工要領）とも照合してください。
-    </div>
-  </div>
-
-  <script>
-    let selectedType = null;
-    const typeButtons = [...document.querySelectorAll("#typeSeg button")];
-    const basis = document.getElementById("heightBasis");
-    const heightInput = document.getElementById("heightInput");
-    const heightLabel = document.getElementById("heightLabel");
-    const finishFields = document.getElementById("finishFields");
-    const correctionNote = document.getElementById("correctionNote");
-    const finishThickness = document.getElementById("finishThickness");
-    const subfloor1Thickness = document.getElementById("subfloor1Thickness");
-    const subfloor2Enabled = document.getElementById("subfloor2Enabled");
-    const subfloor2Wrap = document.getElementById("subfloor2Wrap");
-    const subfloor2Thickness = document.getElementById("subfloor2Thickness");
-    const calcBtn = document.getElementById("calcBtn");
-    const resultCard = document.getElementById("resultCard");
-    const calcHeightEl = document.getElementById("calcHeight");
-    const typePill = document.getElementById("typePill");
-    const basisPill = document.getElementById("basisPill");
-    const productArea = document.getElementById("productArea");
-
-    typeButtons.forEach(btn => {
-      btn.addEventListener("click", () => {
-        selectedType = btn.dataset.type;
-        typeButtons.forEach(b => b.classList.toggle("active", b === btn));
-      });
-    });
-
-
-    function updateBasisUI(){
-      const mode = basis.value;
-      if(mode === "finish"){
-        heightLabel.textContent = "仕上げ高さ";
-        heightInput.placeholder = "例：150";
-        finishFields.style.display = "block";
-        correctionNote.style.display = "none";
-      }else if(mode === "joistTop"){
-        heightLabel.textContent = "根太天端レベル";
-        heightInput.placeholder = "例：120";
-        finishFields.style.display = "none";
-        correctionNote.style.display = "block";
-      }else{
-        heightLabel.textContent = "支持脚選定高さ";
-        heightInput.placeholder = "例：140";
-        finishFields.style.display = "none";
-        correctionNote.style.display = "none";
-      }
-    }
-
-    basis.addEventListener("change", updateBasisUI);
-    updateBasisUI();
-
-    function updateSubfloor2UI(){
-      subfloor2Wrap.style.display = subfloor2Enabled.value === "yes" ? "block" : "none";
-    }
-    subfloor2Enabled.addEventListener("change", updateSubfloor2UI);
-    updateSubfloor2UI();
-
-    async function loadProducts(){
-      try{
-        const res = await fetch("./products.json", {cache:"no-store"});
-        if(!res.ok) throw new Error();
-        return await res.json();
-      }catch{
-        return {K:[], M:[], meta:{}};
-      }
-    }
-
-    calcBtn.addEventListener("click", async () => {
-      if(!selectedType){
-        alert("KタイプかMタイプを選択してください。");
-        return;
-      }
-      const raw = Number(heightInput.value);
-      if(!raw || raw <= 0){
-        alert("高さを入力してください。");
-        return;
-      }
-
-      let corrected = raw;
-      let basisText = "直接入力";
-      let breakdownHtml = "";
-
-      if(basis.value === "finish"){
-        const finishT = Number(finishThickness.value);
-        const sub1 = Number(subfloor1Thickness.value);
-        const hasSub2 = subfloor2Enabled.value === "yes";
-        const sub2 = hasSub2 ? Number(subfloor2Thickness.value) : 0;
-
-        if(finishThickness.value === "" || Number.isNaN(finishT) || finishT < 0){
-          alert("仕上げ材の厚みを入力してください。");
-          return;
-        }
-        if(!sub1 || sub1 <= 0){
-          alert("捨て板1枚目の厚みを入力してください。");
-          return;
-        }
-        if(hasSub2 && (!sub2 || sub2 <= 0)){
-          alert("捨て板2枚目の厚みを入力してください。");
-          return;
-        }
-
-        const subTotal = sub1 + sub2;
-        corrected = raw - finishT - subTotal;
-
-        if(corrected <= 0){
-          alert("計算結果が0mm以下です。入力値を確認してください。");
-          return;
-        }
-
-        basisText = hasSub2 ? "仕上げ高さから逆算・2重張り" : "仕上げ高さから逆算・1重張り";
-        breakdownHtml = `
-          <div class="muted" style="margin-top:10px">
-            ${raw} − ${finishT} − ${sub1}${hasSub2 ? ` − ${sub2}` : ""} ＝ <b>${corrected}</b> mm<br>
-            仕上げ材：${finishT} mm ／ 捨て板1枚目：${sub1} mm${hasSub2 ? ` ／ 捨て板2枚目：${sub2} mm` : ""}
-          </div>`;
-      }else if(basis.value === "joistTop"){
-        corrected = raw + 20;
-        basisText = "根太天端 + 20mm";
-        breakdownHtml = `
-          <div class="muted" style="margin-top:10px">
-            ${raw} + 20 ＝ <b>${corrected}</b> mm
-          </div>`;
-      }
-
-      calcHeightEl.textContent = corrected.toFixed(corrected % 1 ? 1 : 0);
-      typePill.textContent = `${selectedType}タイプ`;
-      basisPill.textContent = basisText;
-
-      const products = await loadProducts();
-      const candidates = (products[selectedType] || []).filter(p =>
-        corrected >= Number(p.min_mm) && corrected <= Number(p.max_mm)
-      );
-
-      if(candidates.length){
-        productArea.innerHTML = breakdownHtml + `
-          <label>品番候補</label>
-          <table>
-            <thead><tr><th>品番</th><th>適用高さ</th><th>備考</th></tr></thead>
-            <tbody>
-              ${candidates.map(p => `
-                <tr>
-                  <td><b>${p.part_no}</b></td>
-                  <td>${p.min_mm}〜${p.max_mm} mm</td>
-                  <td>${p.note || ""}</td>
-                </tr>`).join("")}
-            </tbody>
-          </table>`;
-      } else {
-        productArea.innerHTML = breakdownHtml + `
-          <div class="warn" style="margin-top:12px">該当品番はまだ登録されていません。</div>
-          <div class="muted" style="margin-top:6px">
-            products.json に公式の品番・適用高さを登録すると自動選定できます。
-          </div>`;
-      }
-
-      resultCard.style.display = "block";
-      resultCard.scrollIntoView({behavior:"smooth", block:"start"});
-    });
-
-    if("serviceWorker" in navigator){
-      window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js"));
-    }
-  </script>
+  <section class="card hidden" id="resultCard">
+    <div class="result-title">計算結果</div>
+    <div id="summary"></div>
+    <div id="tables"></div>
+    <div class="muted" id="calculatedAt"></div>
+    <button class="secondary" id="saveBtn">結果画像を保存・共有</button>
+    <div class="muted" id="saveStatus"></div>
+  </section>
+  <div class="foot">桐井製作所「乾式二重床製品カタログ Ver.202604」の調整高表に基づく参考選定です。受注生産、納期、価格、運賃、最終発注条件は最新公式資料で確認してください。</div>
+</main>
+<script>
+const K=[
+['K-6',55,46,64,'鋼製ブロック'],['K-7',65,54,77,'低床ブロック'],['K-8',77,61,93,'17ナットブロック'],['K-9',87,71,104,'20ナットブロック'],['K-10',97,81,114,'20ナットブロック'],['K-12',116,91,141,'20ナットブロック'],['K-14',136,111,161,'40ナットブロック'],['K-16',156,131,181,'40ナットブロック'],['K-19',186,151,221,'40ナットブロック'],['K-23',226,191,261,'60ナットブロック'],['K-27',266,231,301,'60ナットブロック'],['K-32',316,281,351,'60ナットブロック'],['K-37',366,331,401,'60ナットブロック'],['K-42',416,381,451,'60ナットブロック'],['K-47',466,431,501,'60ナットブロック'],['K-52',516,481,551,'60ナットブロック'],['K-57',566,531,601,'60ナットブロック'],['K-59',591,556,626,'60ナットブロック'],['K-64',636,601,671,'60ナットブロック'],['K-68',681,646,716,'60ナットブロック'],['K-73',726,691,761,'60ナットブロック'],['K-77',771,736,806,'60ナットブロック'],['K-82',816,781,851,'60ナットブロック'],['K-86',861,826,896,'60ナットブロック'],['K-91',906,871,941,'60ナットブロック']];
+const M=[
+['M-4',40,34,46,'鋼製ブロック'],['M-5',51,41,61,'低床ブロック'],['M-6',61,49,73,'17ナットブロック'],['M-7',69,54,86,'20ナットブロック'],['M-8',79,63,96,'20ナットブロック'],['M-9',89,73,106,'20ナットブロック'],['M-10',99,83,116,'20ナットブロック'],['M-12',128,103,153,'40ナットブロック'],['M-14',148,123,173,'40ナットブロック'],['M-16',168,143,193,'40ナットブロック'],['M-19',198,163,233,'40ナットブロック'],['M-23',238,203,273,'60ナットブロック'],['M-26',258,223,293,'60ナットブロック'],['M-31',308,273,343,'60ナットブロック'],['M-36',358,323,393,'60ナットブロック'],['M-41',408,373,443,'60ナットブロック'],['M-46',458,423,493,'60ナットブロック'],['M-51',508,473,543,'60ナットブロック'],['M-56',558,523,593,'60ナットブロック'],['M-58',583,548,618,'60ナットブロック'],['M-63',628,593,663,'60ナットブロック'],['M-67',673,638,708,'60ナットブロック'],['M-72',718,683,753,'60ナットブロック'],['M-76',763,728,798,'60ナットブロック'],['M-81',808,773,843,'60ナットブロック'],['M-85',853,818,888,'60ナットブロック'],['M-90',898,863,933,'60ナットブロック']];
+const KM=[['KM4',40,34,46],['KM5',52,44,61],['KM6',58,47,69],['KM7',70,54,86],['KM8',80,63,96],['KM10',100,83,116],['KM12',120,103,136],['KM14',140,123,156],['KM16',160,143,176],['KM18',180,163,196],['KM20',200,183,216],['KM22',220,203,236],['KM24',240,223,256],['KM27',265,248,281],['KM29',290,273,306],['KM32',315,298,331],['KM34',340,323,356],['KM37',365,348,381],['KM39',390,373,406],['KM42',415,398,431],['KM44',440,423,456],['KM47',465,448,481],['KM49',490,473,506],['KM52',515,498,531],['KM54',540,523,556],['KMH58',575,548,601],['KMH62',620,593,646],['KMH67',665,638,691],['KMH71',710,683,736],['KMH76',755,728,781],['KMH80',800,773,826],['KMH85',845,818,871],['KMH89',890,863,916]];
+let selectedType='K',lastResult=null;
+const $=id=>document.getElementById(id), num=id=>Number($(id).value), esc=s=>String(s).replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
+document.querySelectorAll('#typeSeg button').forEach(b=>b.onclick=()=>{selectedType=b.dataset.type;document.querySelectorAll('#typeSeg button').forEach(x=>x.classList.toggle('active',x===b))});
+$('basis').onchange=()=>{$('finishFields').classList.toggle('hidden',$('basis').value!=='finish')};
+function product(a){return {model:a[0],center:a[1],min:a[2],max:a[3],block:a[4]||''}}
+function shifted(list,d){return list.map(a=>{const p=product(a);return {...p,center:p.center+d,min:p.min+d,max:p.max+d}})}
+function rank(path,min,max,list,partial=false){const mid=(min+max)/2,lower=min-path[0].min,upper=partial?0:path[path.length-1].max-max;return [path.length,lower+upper,path.reduce((s,p)=>s+Math.abs(p.center-mid),0),path.map(p=>list.indexOf(p)).join(',')]}
+function less(a,b){for(let i=0;i<a.length;i++){if(a[i]<b[i])return true;if(a[i]>b[i])return false}return false}
+function cover(list,min,max){
+  if(min===max)return list.filter(p=>p.min<=min&&min<=p.max).sort((a,b)=>Math.abs(a.center-min)-Math.abs(b.center-min)||list.indexOf(a)-list.indexOf(b)).slice(0,1);
+  let states=new Map();list.forEach(p=>{if(p.min<=min&&min<=p.max){const old=states.get(p.max);if(!old||less(rank([p],min,max,list,true),rank(old,min,max,list,true)))states.set(p.max,[p])}});
+  for(let step=0;step<list.length;step++){let changed=false,next=new Map(states);for(const [covered,path] of states){if(covered>=max)continue;for(const p of list){if(path.includes(p)||p.min>covered||p.max<=covered)continue;const np=[...path,p],old=next.get(p.max);if(!old||less(rank(np,min,max,list,true),rank(old,min,max,list,true))){next.set(p.max,np);changed=true}}}states=next;if(!changed)break}
+  const done=[...states.entries()].filter(([c])=>c>=max).map(([,p])=>p);return done.length?done.sort((a,b)=>less(rank(a,min,max,list),rank(b,min,max,list))?-1:1)[0]:[];
+}
+function convert(raw,basis,pb,layers){if(basis==='finish')return raw-layers;if(basis==='joist-top')return raw+pb;return raw}
+function fmt(n){return Number.isInteger(n)?String(n):n.toFixed(1)}
+function nowText(){return new Intl.DateTimeFormat('ja-JP',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date())}
+function calculate(){
+  const rawMin=num('heightMin'),rawMax=num('heightMax'),basis=$('basis').value,pb=num('particleBoard');
+  if(!Number.isFinite(rawMin)||!Number.isFinite(rawMax)||rawMin<=0||rawMax<=0){alert('レベル最小値・最大値を入力してください。');return}
+  if(rawMin>rawMax){alert('最小値は最大値以下にしてください。');return}
+  const finish=num('finishThickness')||0,u1=num('under1')||0,u2=num('under2')||0,layers=finish+u1+u2;
+  if([finish,u1,u2].some(v=>v<0)){alert('厚みは0以上で入力してください。');return}
+  const hMin=convert(rawMin,basis,pb,layers),hMax=convert(rawMax,basis,pb,layers);if(hMin<=0){alert('換算後の支持脚選定高さが0mm以下です。');return}
+  const jMin=hMin-pb,jMax=hMax-pb,supports=shifted(selectedType==='K'?K:M,pb-20),joists=KM.map(product);
+  const supportRec=cover(supports,hMin,hMax),joistRec=cover(joists,jMin,jMax),site=$('siteName').value.trim(),calcAt=nowText();
+  lastResult={site,type:selectedType,pb,basis,rawMin,rawMax,hMin,hMax,jMin,jMax,supportRec,joistRec,finish,u1,u2,calcAt};render(lastResult);
+}
+function render(r){
+  $('summary').innerHTML=`<span class="pill">現場：${esc(r.site||'未入力')}</span><span class="pill">${r.type}タイプ</span><span class="pill">PB t${r.pb}</span><br><b>支持脚選定高さ ${fmt(r.hMin)}～${fmt(r.hMax)} mm</b><br><span class="muted">根太天端高さ ${fmt(r.jMin)}～${fmt(r.jMax)} mm</span>`;
+  const srows=r.supportRec.length?r.supportRec.map(p=>`<tr><td><b>${p.model}</b></td><td>${fmt(p.min)}～${fmt(p.max)}</td><td>${p.block}</td></tr>`).join(''):`<tr><td colspan="3" class="warn">指定範囲全体をカバーできる支持脚がありません。</td></tr>`;
+  const jrows=r.joistRec.length?r.joistRec.map(p=>`<tr><td><b>${p.model}</b></td><td>${fmt(p.min)}～${fmt(p.max)}</td><td>ピッチ・910区分は省略</td></tr>`).join(''):`<tr><td colspan="3" class="warn">指定範囲全体をカバーできるKM根太がありません。</td></tr>`;
+  $('tables').innerHTML=`<table><thead><tr><th>推奨支持脚</th><th>適用高さ</th><th>備考</th></tr></thead><tbody>${srows}</tbody></table><table><thead><tr><th>推奨KM根太</th><th>根太天端範囲</th><th>備考</th></tr></thead><tbody>${jrows}</tbody></table>`;
+  $('calculatedAt').textContent='計算日時：'+r.calcAt;$('resultCard').classList.remove('hidden');$('resultCard').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function drawText(ctx,text,x,y,maxWidth,lineHeight){const chars=[...text];let line='',lines=[];for(const c of chars){if(ctx.measureText(line+c).width>maxWidth&&line){lines.push(line);line=c}else line+=c}if(line)lines.push(line);lines.forEach((l,i)=>ctx.fillText(l,x,y+i*lineHeight));return y+lines.length*lineHeight}
+async function saveImage(){
+  if(!lastResult)return;const r=lastResult,savedAt=nowText(),rows=8+r.supportRec.length+r.joistRec.length,canvas=document.createElement('canvas');canvas.width=1400;canvas.height=Math.max(1100,370+rows*72);const c=canvas.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,canvas.width,canvas.height);c.fillStyle='#e98b08';c.fillRect(0,0,canvas.width,22);c.fillStyle='#172033';c.font='700 52px -apple-system,"Yu Gothic",sans-serif';c.fillText('支持脚・KM根太 選定結果',70,105);c.font='600 31px -apple-system,"Yu Gothic",sans-serif';let y=170;y=drawText(c,'現場名：'+(r.site||'未入力'),70,y,1260,46);c.font='27px -apple-system,"Yu Gothic",sans-serif';c.fillStyle='#475467';c.fillText('保存日時：'+savedAt,70,y+12);y+=80;c.fillStyle='#172033';c.font='600 31px -apple-system,"Yu Gothic",sans-serif';c.fillText(`支持脚：${r.type}タイプ　PB t${r.pb}`,70,y);y+=52;c.fillText(`支持脚選定高さ：${fmt(r.hMin)}～${fmt(r.hMax)} mm`,70,y);y+=52;c.fillText(`根太天端高さ：${fmt(r.jMin)}～${fmt(r.jMax)} mm`,70,y);y+=75;c.fillStyle='#e98b08';c.font='700 35px -apple-system,"Yu Gothic",sans-serif';c.fillText('推奨支持脚',70,y);y+=55;c.fillStyle='#172033';c.font='29px -apple-system,"Yu Gothic",sans-serif';if(r.supportRec.length){for(const p of r.supportRec){y=drawText(c,`・${p.model}　適用 ${fmt(p.min)}～${fmt(p.max)} mm　備考：${p.block}`,85,y,1230,44)}}else{c.fillStyle='#b42318';y=drawText(c,'・指定範囲全体をカバーできません',85,y,1230,44);c.fillStyle='#172033'}y+=35;c.fillStyle='#e98b08';c.font='700 35px -apple-system,"Yu Gothic",sans-serif';c.fillText('推奨KM根太',70,y);y+=55;c.fillStyle='#172033';c.font='29px -apple-system,"Yu Gothic",sans-serif';if(r.joistRec.length){for(const p of r.joistRec){y=drawText(c,`・${p.model}　根太天端 ${fmt(p.min)}～${fmt(p.max)} mm`,85,y,1230,44)}}else{c.fillStyle='#b42318';y=drawText(c,'・指定範囲全体をカバーできません',85,y,1230,44);c.fillStyle='#172033'}y+=50;c.font='24px -apple-system,"Yu Gothic",sans-serif';c.fillStyle='#667085';drawText(c,'参考選定：最終発注時は桐井製作所の最新公式資料をご確認ください。',70,y,1260,38);
+  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));lastResult.savedAt=savedAt;$('saveStatus').textContent='保存用画像を生成：'+savedAt;const stamp=new Date().toISOString().replace(/[:.]/g,'-'),safe=(r.site||'現場').replace(/[\\/:*?"<>|]/g,'_'),file=new File([blob],`支持脚選定_${safe}_${stamp}.png`,{type:'image/png'});try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'支持脚・KM根太 選定結果'});return}}catch(e){if(e.name==='AbortError')return}const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+$('calcBtn').onclick=calculate;$('saveBtn').onclick=saveImage;
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js'));
+</script>
 </body>
 </html>
